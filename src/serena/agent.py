@@ -273,6 +273,16 @@ class SerenaAgent:
         :return:
         """
         tool_inclusion_definitions = []
+        
+        # Exclude code editing tools in IDE assistant context as they're handled by the IDE itself
+        ide_excluded_tools = [
+            "replace_regex",
+            "replace_symbol_body", 
+            "insert_after_symbol",
+            "insert_before_symbol"
+        ]
+        tool_inclusion_definitions.append(ToolInclusionDefinition(excluded_tools=ide_excluded_tools))
+        
         if project_root_or_name is not None:
             # Note: Auto-generation is disabled, because the result must be returned instantaneously
             #   (project generation could take too much time), so as not to delay MCP server startup
